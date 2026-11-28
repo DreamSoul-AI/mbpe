@@ -6,6 +6,8 @@
 
 | 文件 | 职责 |
 | --- | --- |
+| [loss_guided_sparse_cifar.py](loss_guided_sparse_cifar.py) | 预训练 CIFAR-10 模型与可选单槽坐标分支 `original-coordinate-pair` |
+| [loss_guided_fit_size.py](loss_guided_fit_size.py) | 用嵌套 CIFAR-10 学习图检查频次集中度、开发覆盖与同位置收益准入 |
 | `batch27_*.py` 至 `batch32_*.py` | 历史 token 长度与估算比特对照 |
 | `batch33_celeba_files.py`、`bpe_block_file.py` | 按验证集选配置，比较完整文件并独立解码 |
 | `batch34_token_coding.py`、`canonical_huffman.py` | 从冻结文件提取 token，比较 Huffman 与 zlib 的实际字节 |
@@ -65,3 +67,9 @@ E4/E2 使用 `rgb_followup_inputs.py` 冻结互斥新切分，`rgb_batch_study.p
 ## 词表合并目标
 
 `loss_guided_pair_study.py` 逐条重切共享候选。`loss_guided_bpe_study.py` 比较常规频次选词与按真实重切 loss 选词的等规则预算结果。`loss_guided_tokenizers_check.py` 可运行库版频次基线或独立重放封存的规则。三个入口复用可逆 RGB 颜色差分、逐图解码和 CPU 字节计数预测。[命令、数据和回执](<../docs/运行记录 Run Record/2026-11-17 损失引导BPE词表CPU先导.md>)
+
+`loss_guided_candidate_support.py` 先筛新开发图中的候选支持与位置预算，再分阶段执行 `--stage develop` 和 `--stage test`。测试核对选词封存后读取原图。[数据和复跑命令](<../docs/运行记录 Run Record/2026-11-19 候选支持度与独立确认GPU对照.md>)
+
+`loss_guided_pretrained_study.py` 以 OpenAI 公开的 `c10-15m-baseline.npz` 比较同预算原值 RGB 单规则。每份输入是含 `images` 的 uint8 NCHW NPZ，每张固定为 3×32×32。指定 `--checkpoint` 时执行原生前向与逐目标评分，省略它时只准备候选并验解码。`--self-check` 可离线检查前缀边界。 [复跑命令与数据身份](<../docs/运行记录 Run Record/2026-11-19 预训练图像模型单规则GPU先导.md>)
+
+用 `--topology original` 比较以原字节坐标映射 KV 的掩码，默认 `compressed` 按压缩 token 序号。消融项有 `original-local`、`original-strided`、`original-endpoint`、`original-key-count`。`--targets 3072` 对完整图像评分，复用因果对齐的词条边界输出，合并内部逐前缀重算。`--calibration` 可提供互斥校准 NPZ，`targets` 为每图两个递增原字节目标，取值 1–1536。仅新增词条向量执行两步更新。`loss_guided_topology_compare.py` 读取两份同分割的评分回执，独立重放图像并按图计算配对差。[邻接实验命令与输入](<../docs/运行记录 Run Record/2026-11-19 合并后稀疏注意力邻接GPU对照.md>)
