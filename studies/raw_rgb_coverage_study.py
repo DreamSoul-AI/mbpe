@@ -175,12 +175,13 @@ def freeze(args):
                                       'resource': resource_receipt()})
 
 
-def fit(args):
+def fit(args, budgets=None):
     directory = args.out / args.dataset
     source = args.fixed_inputs or args.out
     identity = read_json(source / 'inputs.json')['datasets'][args.dataset][str(args.count)]
     images = load_arrays(source / args.dataset / f'{args.count}.npz', identity)
-    _, budgets = study_grid(args)
+    if budgets is None:
+        _, budgets = study_grid(args)
     alphabet = [chr(256 + i) for i in range(256)]
     enc = Tokenizer(models.BPE())
     strings = (text for image in images

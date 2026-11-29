@@ -25,6 +25,9 @@
 | `rgb_linear_codec.py`、`rgb_linear_study.py` | 按行/按列/蛇形/Hilbert 的 RGB 接口、验证选强一维与二维等容量对照 |
 | `mnist_linear_huffman_study.py` | MNIST 原灰度按行一维规则学习、验证码表、全量测试长度及完整 Huffman 文件独立还原 |
 | `rgb_large_vocab_study.py` | 固定 RGB 差分按列扫描、256至150000规则前缀、逐图长度及独立 token 流还原；复用本地 tokenizers，资源守护只约束本任务 |
+| [cifar10_rgb_bpe_pilot.py](cifar10_rgb_bpe_pilot.py) | 从本地 CIFAR-10 训练批冻结互斥图像，比较原值与可逆 RGB 候选，保存等预算词表和可独立解码的 MBPG 文件。 [命令与运行证据](<../docs/运行记录 Run Record/2026-11-29 CIFAR-10原始RGB频次BPE运行.md>) |
+| [cifar10_rgb_bpe_scale.py](cifar10_rgb_bpe_scale.py) | 扩充先导的 CIFAR-10 学习池，固定 6,000 图、最多 60 万规则的共享词表前缀，配对比较普通 BPE 和最短切分并独立复原。 [命令与工件](<../docs/运行记录 Run Record/2026-11-29 CIFAR-10六千图六十万规则运行.md>) |
+
 
 RGB 对照采用 `freeze`、`fit`、`evaluate`、`seal`、`decode`、`summarize` 分阶段入口。数据和词表冻结后不覆盖，实际执行使用冻结的源码快照。协议、计费、命令和逐格证据见[独立 RGB 运行记录](<../docs/运行记录 Run Record/2026-11-14 RGB独立样本等容量输入对照.md>)。
 
@@ -65,6 +68,22 @@ E4/E2 使用 `rgb_followup_inputs.py` 冻结互斥新切分，`rgb_batch_study.p
 固定 6000 图的差分实验使用 `--only-6000`、`--spatial-order` 与 `--spatial-direction`。`--transform` 另支持通道链一阶和二阶。阶段参数和实际命令见对应回执。[空间与颜色差分执行记录](<../docs/运行记录 Run Record/2026-11-17 空间与颜色差分CPU对照.md>)
 
 ## 词表合并目标
+
+`cifar10_lossless_vq_bpe.py` 在同原字节的因果块前缀上比较直接 BPE 和固定 VQ 加精确残差。`cifar10_lossless_vq_ar.py` 使用通过位置准入的无损候选和原字节 BPE 比较下一原始字节 NLL。[运行记录](<../docs/运行记录 Run Record/2026-11-29 CIFAR-10无损局部VQ原字节运行.md>)
+
+`cifar10_vq_tail_ar.py` 在既有 VQ＋精确残差序列中固定保留最近完整块的原字节。`prepare` 冻结三组原始开发目标及训练张量，`replay` 生成旧权重和新权重的配对分数，`fit` 对通过位置门的尾块臂执行同预算训练。[运行记录](<../docs/运行记录 Run Record/2026-11-29 CIFAR-10无损VQ固定尾块运行.md>)
+
+`cifar10_vq_tail_replication.py` 复用预先登记的第二份共同初始权重训练直接 RGB BPE 和固定原始尾块两组。`score` 评分冻结切点，`near` 复核同有效长度的近端显示，`report` 保存原字节损失及实际补齐位置。[复现命令](<../docs/运行记录 Run Record/2026-11-30 CIFAR-10固定尾块第二初始化运行.md>)
+
+`cifar10_vq_tail_attribution.py` 训练较早前缀连续 RGB BPE、最新尾部直接原字节的匹配对照，复用已有的直接 BPE 和 VQ 尾块臂。`report` 输出同目标配对差，`cross` 用相同词表检查输入显示和训练的影响。[运行记录](<../docs/运行记录 Run Record/2026-11-30 CIFAR-10固定原始尾块归因运行.md>)
+
+`cifar10_vq_tail_predictor.py` 比较共同原始尾块下的连续颜色差分 BPE、相同变换的块内 BPE 和局部 VQ。由 `prepare` 固定位置事实并决定拟合预算，`fit`、`score`、`report` 使用相同的原字节目标。[运行记录](<../docs/运行记录 Run Record/2026-11-30 CIFAR-10固定尾块一维预测运行.md>)
+
+`cifar10_ar_nll_eval.py` 对冻结的同图下一原始字节计分，从最后有效位置取 256 类输出，记录逐图配对 NLL、有效和补齐位置。当前命令行入口用已曝光张量和合成输出核验，真实终评调用另需匹配封存摘要的历史覆盖凭据。[执行命令与证据](<../docs/运行记录 Run Record/2026-11-29 CIFAR-10终评身份与NLL验收运行.md>)
+
+`cifar10_ar_prefix_inputs.py` 打包 CIFAR-10 下一原始字节的三轨 CPU 张量。`PrefixPacker.pack_paired` 保持图像和标签配对，`select_next_logits` 读取最后一个有效位置。`run` 验证对齐，`replay` 独立进程回读保存的样例。[运行入口及证据](<../docs/运行记录 Run Record/2026-11-29 CIFAR-10下一字节CPU张量运行.md>)
+
+`cifar10_bpe_usage_study.py` 复用封存大词表，按校准切分用量和原规则依赖构建等预算子词表，独立核验最短切分和逐图恢复。`self-check` 可离线校验依赖及动态规划路径。[执行入口与回执](<../docs/运行记录 Run Record/2026-11-29 CIFAR-10选词与因果前缀运行.md>)
 
 `loss_guided_pair_study.py` 逐条重切共享候选。`loss_guided_bpe_study.py` 比较常规频次选词与按真实重切 loss 选词的等规则预算结果。`loss_guided_tokenizers_check.py` 可运行库版频次基线或独立重放封存的规则。三个入口复用可逆 RGB 颜色差分、逐图解码和 CPU 字节计数预测。[命令、数据和回执](<../docs/运行记录 Run Record/2026-11-17 损失引导BPE词表CPU先导.md>)
 
