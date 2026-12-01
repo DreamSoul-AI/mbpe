@@ -60,10 +60,23 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Project installation failed' }
           python -m pip check
           if ($LASTEXITCODE -ne 0) { throw 'Dependency check failed' }
+      - name: Capture inputs for CPU evidence
+        id: cpu_inputs
+        if: steps.scope.outcome == 'success' && steps.scope.outputs.scope != 'docs'
+        continue-on-error: true
+        shell: pwsh
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python -B .github/ci_input_receipt.py --repo . --base $env:BASE_SHA --head $env:HEAD_SHA --profile ci-observation > (Join-Path $env:RUNNER_TEMP 'cpu-inputs.json')
+          exit $LASTEXITCODE
       - name: Check package entry point
+        id: cpu_entry
         if: steps.scope.outputs.scope != 'docs'
         run: python -B -m mbpe plan
       - name: Run offline CPU regression
+        id: cpu_regression
         if: steps.scope.outputs.scope != 'docs'
         shell: pwsh
         run: |
@@ -72,3 +85,11 @@ jobs:
           New-Item -ItemType Directory -Force -Path $env:TMP | Out-Null
           python -B -c "import psutil, runpy; p = psutil.Process(); p.nice(psutil.IDLE_PRIORITY_CLASS); p.cpu_affinity(p.cpu_affinity()[:1]); runpy.run_path('tests/run.py', run_name='__main__')"
           if ($LASTEXITCODE -ne 0) { throw 'CPU regression failed' }
+      - name: Retain CPU inputs for the passed PR job
+        if: success() && steps.cpu_inputs.outcome == 'success' && steps.cpu_entry.outcome == 'success' && steps.cpu_regression.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: mbpe-cpu-inputs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cpu-inputs.json
+          if-no-files-found: error
