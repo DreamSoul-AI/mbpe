@@ -56,6 +56,8 @@ GitHub Actions 的 `CPU checks` 在目标为这两条长期分支的 PR 及两�
 
 从[文档导航](docs/README.md)定位项目资料。通用和文献调研放在 `docs/调研 Search/`，当前研究问题、假设和实验方案归研究计划。
 
+研究计划以 [当前总览](<docs/计划 Plan/研究计划 Research Plan MBPE.md>)为唯一入口，词表学习、差分专题分别保存适用条件，旧批次协议与 dev 阶段原计划归 `docs/计划 Plan/计划存档 Plan Archive/`；原根路径保留兼容导航。研究分支的后续 GPU 协议只作固定来源参考，不改变本仓当前 CPU 执行范围。
+
 
 
 docs 采用 workspace 研发模板的文档角色与命名。工程设计、活动缺陷与研究问题分别维护。研究尚处于接续阶段，研究计划只记录待明确的问题及形成实验协议的条件，不能把候选方向写成已确认假设。
@@ -87,3 +89,5 @@ docs 采用 workspace 研发模板的文档角色与命名。工程设计、活�
 - 2026年11月29日适用增量：[Workspace 0539f70](https://github.com/DreamSoul-AI/workspace/tree/0539f70a3298fdbde255b9bcb5c9f61cd46cf961)。采用关联资料工作区轻读入口与主任务/临时实验分区短句；核对正式来源的其余适用变化，本仓未维护的共用规范继续沿已有入口读取，未新增规范副本或覆盖项目约定。保留原整版基线、个人配置、业务布局及既有排除。
 - 2026年11月30日适用增量：[Workspace a399b6a](https://github.com/DreamSoul-AI/workspace/tree/a399b6a1a042b2fdce26e1af98ccaa6c4b5f429d)。采用按项目及个人入口查询模糊词库、明确纠正后合并去重及保留来源记录的条款；共用规范沿已有入口读取，保留项目专有约定、原整版基线、个人配置和业务代码，不分发个人词条。
 - 2026年12月3日适用增量：[Workspace 34604a9](https://github.com/DreamSoul-AI/workspace/tree/34604a98e4a17a4781ed70f4d051176bdc9efb0f)。采用目标模式、Python 环境核对、项目／仓库／个人词库查找与纠正写回规则。共用文档与调研规范沿 Workspace 正式入口读取，保留项目专有约定及原整版采用基线。
+
+- 2026年12月9日适用增量：采用 [Workspace 主动文档整理规则](https://github.com/DreamSoul-AI/workspace/blob/a4d06de9580ee3a7378373855d63b886ab8f6ffb/templates/software-engineering/AGENTS.template.md)。按独立主题、文档职责和当前／历史状态整理，保留项目专有约定及原整版采用基线。
