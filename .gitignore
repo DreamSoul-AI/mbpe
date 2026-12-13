@@ -142,3 +142,10 @@ results/
 logs/
 /.shared/
 /.tmp/
+
+# Workspace local configuration and system metadata.
+.tmp/
+.local/
+.shared
+Thumbs.db
+desktop.ini
