@@ -53,9 +53,9 @@ def nearest(blocks, book):
     return np.concatenate(codes).astype(np.uint16).reshape(blocks.shape[:-1])
 
 
-def fit_vocab(rows, path):
+def fit_vocab(rows, path, *, budget=BUDGET):
     tokenizer = Tokenizer(models.BPE())
-    trainer = trainers.BpeTrainer(vocab_size=BYTE_CLASSES+BUDGET, min_frequency=2,
+    trainer = trainers.BpeTrainer(vocab_size=BYTE_CLASSES+budget, min_frequency=2,
                                   initial_alphabet=ALPHABET, show_progress=False)
     tokenizer.train_from_iterator(map(text_for, rows), length=len(rows), trainer=trainer)
     tokenizer.save(str(path))
