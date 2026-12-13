@@ -1,5 +1,7 @@
 # 研究计划 Research Plan MBPE
 
+[阶段收尾](<../研究报告 Research Report/2026-12-13 CIFAR-10 可逆像素分词阶段收尾.md>)
+
 ## 唯一决策
 
 在 CIFAR-10 无条件 32×32 RGB8 生成中，用同一离散 Flow Matching 生成器和同一 `2^38` 已计训练卷积算量，**原像素 BPE-80 是否比原字节取得实质性的独立画质改善？** 本轮只用这一结果决定当前 BPE-80 配方是否进入多预算 scaling 验证。
@@ -156,3 +158,7 @@
 独立的像素分词先导已完成，同表最大似然重切用完仅 0.059% 的 B2 位置余量，同宽 Unigram 虽降低真实码长却增加 2.46% 开发实付位置，两臂均未取得进入同算力 Flow Matching 实训的依据。 [分词取舍与真实证据](<../研究记录 Research Record/2026-12-11 CIFAR-10 像素词表与全局切分.md>)
 
 多尺度表示的前置压缩结果保留。子带 lifting＋BPE 的开发实付比同宽原像素 BPE-80 少 26.17%，因果 NLL 同时下降。 [分词设计、几何成本与实训判据](<../研究记录 Research Record/2026-12-11 CIFAR-10 两级整数 lifting 与分词.md>)
+
+## dev 阶段任务与验收接续
+
+沿用 [dev CPU 阶段原计划](<计划存档 Plan Archive/2026-11-14 dev CPU阶段研究计划.md>)及[词表覆盖与预算协议](<计划存档 Plan Archive/2026-11-17 CPU词表覆盖与预算协议.md>)。几何和任意形状的阶段判据可查阅 [dev 原研究总览](https://github.com/DreamSoul-AI/mbpe/blob/7dc4ec225e4cafcef2d9dde7c4ae99e6ba2a2b77/docs/%E8%AE%A1%E5%88%92%20Plan/%E7%A0%94%E7%A9%B6%E8%AE%A1%E5%88%92%20Research%20Plan%20MBPE.md)。
