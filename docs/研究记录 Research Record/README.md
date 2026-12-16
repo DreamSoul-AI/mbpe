@@ -522,4 +522,4 @@
 
 - [早期实验结论，至第 28 批](<2026-11-13 早期实验结论.md>) · [阶段结论，至第 32 批](<2026-11-13 多维BPE阶段结论.md>)
 - [CPU BPE 阶段结论，重点为第 35–40 批](<2026-11-14 CPU BPE 阶段结论.md>)
-- [历史计划与各批事前方案](<../计划 Plan/计划存档 Plan Archive/>) · [当前研究计划](<../计划 Plan/研究计划 Research Plan MBPE.md>)
+- [历史计划与各批事前方案](<../研究计划 Research Plan/计划存档 Plan Archive>) · [当前研究计划](<../研究计划 Research Plan/研究计划 Research Plan MBPE.md>)

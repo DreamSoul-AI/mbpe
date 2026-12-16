@@ -2,7 +2,7 @@
 
 ## 合同与活动问题
 
-[缺陷记录](<缺陷记录 Bug Report MBPE.md>)保存尚未验收的问题；官方实现的观察不因外部包装成功而自动关闭。当前设计从[设计入口](<../设计 Design/README.md>)查找，工程待办从[开发计划](<../计划 Plan/开发计划 Development Plan MBPE.md>)查找。
+[缺陷记录](<../缺陷记录 Bug Report/缺陷记录 Bug Report MBPE.md>)保存尚未验收的问题；官方实现的观察不因外部包装成功而自动关闭。当前设计从[设计入口](<../代码架构设计 Code Architecture Design/README.md>)查找，工程待办从[开发计划](<../开发计划 Development Plan/开发计划 Development Plan MBPE.md>)查找。
 
 ## 真实验证入口
 

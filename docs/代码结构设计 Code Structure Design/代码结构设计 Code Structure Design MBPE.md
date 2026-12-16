@@ -131,7 +131,7 @@ tests/
 | 左差分与输入容量对照 | `studies/native_residual_bpe.py`、`studies/residual_embedding_capacity.py` | 前者在冻结的绿通道样本上学习原像素/残差规则并还原，后者复用冻结词表、9 位编号和 BF16 字节值映射核算位置；现有脚本没有 RGB 或任意形状预测接口。 |
 | 独立 RGB 与等容量输入 | `studies/rgb_input_codec.py`、`studies/rgb_capacity_study.py` | 前者负责 uint8 变换、计数头、9 位流、BF16 输入与还原；后者冻结清单和源码、按阶段学习与封存、独立解码和汇总。固定 RGB E1 已通过，任意形状预测仍未提供，强一维由下面的独立适配接口承接。 |
 
-RGB 入口已经按可逆编解码和研究装配拆分，测试为 `tests/studies/test_rgb_input_codec.py` 与 `test_rgb_capacity_study.py`。后续复用该合同补强一维及组批策略，真实依赖出现后再拆分，不提前建立空模块。当前核心包与 legacy 接口未变。 [工程计划](<../计划 Plan/开发计划 Development Plan MBPE.md>)
+RGB 入口已经按可逆编解码和研究装配拆分，测试为 `tests/studies/test_rgb_input_codec.py` 与 `test_rgb_capacity_study.py`。后续复用该合同补强一维及组批策略，真实依赖出现后再拆分，不提前建立空模块。当前核心包与 legacy 接口未变。 [工程计划](<../开发计划 Development Plan/开发计划 Development Plan MBPE.md>)
 
 有限窗口组批由 `studies/input_batching.py` 实现稳定分组、真实 BF16 batch、mask/长度、序列化及独立解包，`rgb_batch_study.py` 承接 E4 装配、验证选择和统计；`rgb_followup_inputs.py` 冻结新验证及互斥 E4/E2 测试清单。强一维由 `rgb_linear_codec.py` 适配既有精确相邻对算法，`rgb_linear_study.py` 承接 E2 词表学习、验证选择和独立测试；几何接口与旧核心包保持独立。codec 不访问测试源，研究入口保存选择快照，CPU 缓存与必要模型输入分别报告。
 
