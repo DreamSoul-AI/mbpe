@@ -4,7 +4,7 @@
 
 **Hilbert 是否接通了原先断开的像素邻域？** 只接通很少一部分。它消除了块格上的跳行，但块内 RGB 顺序固定。20 张开发图共 39,680 条四邻边中，原字节模型单次前向能直接连接的边集合完全相同，BPE 仅净增 68 条。不能据此排除更强的空间邻域干预可能有用。
 
-[扫描与配对区间图](<../../tmp/2026-12-12-cifar-hilbert-flow/run-r01/hilbert.svg>) · [两种子四格全部样图](<../../tmp/2026-12-12-cifar-hilbert-flow/run-r01/paired.png>) · [运行、成本与复核](<../运行记录 Run Record/2026-12-12 CIFAR-10 Hilbert 块扫描运行.md>) · [研究计划](<../计划 Plan/研究计划 Research Plan MBPE.md>)
+[扫描与配对区间图](<../../tmp/2026-12-12-cifar-hilbert-flow/run-r01/hilbert.svg>) · [两种子四格全部样图](<../../tmp/2026-12-12-cifar-hilbert-flow/run-r01/paired.png>) · [运行、成本与复核](<../运行记录 Run Record/2026-12-12 CIFAR-10 Hilbert 块扫描运行.md>) · [研究计划](<../研究计划 Research Plan/研究计划 Research Plan MBPE.md>)
 
 ## 真实物理邻域
 

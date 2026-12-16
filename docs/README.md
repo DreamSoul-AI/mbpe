@@ -1,6 +1,6 @@
 # MBPE 文档导航
 
-[CIFAR-10 可逆像素分词阶段收尾](<研究报告 Research Report/2026-12-13 CIFAR-10 可逆像素分词阶段收尾.md>) · [当前研究计划](<计划 Plan/研究计划 Research Plan MBPE.md>) · [研究记录索引](<研究记录 Research Record/README.md>)
+[CIFAR-10 可逆像素分词阶段收尾](<研究报告 Research Report/2026-12-13 CIFAR-10 可逆像素分词阶段收尾.md>) · [当前研究计划](<研究计划 Research Plan/研究计划 Research Plan MBPE.md>) · [研究记录索引](<研究记录 Research Record/README.md>)
 
 固定 4+4 位平面两阶段真实生成可无损拼回 RGB8，显式高位条件未通过同头宽、等算量的开发改善门。 [真训练、完整样张与原锚](<研究记录 Research Record/2026-12-12 CIFAR-10 4+4 位平面条件生成.md>)
 
@@ -211,7 +211,7 @@ BPE-80 出图显存的原峰在末步抽样，释放中间分数后整图峰改�
 
 BPE-80 末步 Rust 可达索引减少约 38% 的 CPU 约束耗时，冻结词流、随机状态和 RGB8 逐项一致。[CPU 配对与独立复算](<运行记录 Run Record/2026-12-04 CIFAR-10 Rust末步约束配对CPU.md>)
 
-当前主线是 CIFAR-10 的生成 scaling。直接对像素做可逆 BPE，再用离散 Flow Matching，比较最终像素质量和 GPU 训练算力曲线。原字节与像素 BPE 共用离散流的 CPU 端点已接通。MNIST 保留为小规模验证，损失引导选词进入历史专题。[当前研究计划](<计划 Plan/研究计划 Research Plan MBPE.md>) · [配对 CPU 结果](<研究记录 Research Record/2026-12-01 CIFAR-10像素BPE离散流配对.md>) · [研究专题](<计划 Plan/研究专题 Research Topics/README.md>)
+当前主线是 CIFAR-10 的生成 scaling。直接对像素做可逆 BPE，再用离散 Flow Matching，比较最终像素质量和 GPU 训练算力曲线。原字节与像素 BPE 共用离散流的 CPU 端点已接通。MNIST 保留为小规模验证，损失引导选词进入历史专题。[当前研究计划](<研究计划 Research Plan/研究计划 Research Plan MBPE.md>) · [配对 CPU 结果](<研究记录 Research Record/2026-12-01 CIFAR-10像素BPE离散流配对.md>) · [研究专题](<计划 Plan/研究专题 Research Topics/README.md>)
 
 BPE-80 的近邻读口和显式二词条件头都完成等算量训练，完整连续受扰窗恢复均未过门。[输入读口](<研究记录 Research Record/2026-12-04 CIFAR-10带噪邻词等算量训练.md>) · [二词联合输出](<研究记录 Research Record/2026-12-04 CIFAR-10二词联合输出.md>)
 
@@ -351,16 +351,19 @@ WikiText-2 补测原字节与一阶差分、普通与最短切分，并复跑原
 
 最新主口径见[文本与图像的序列长度对照](<研究记录 Research Record/2026-11-15 文本与图像的序列长度对照.md>)：一个token一个embedding，文件字节单列。
 
-先读[研究统合报告](<研究报告 Research Report/2026-11-14 MBPE 研究统合报告.md>)了解已知结果，再从[研究计划](<计划 Plan/研究计划 Research Plan MBPE.md>)看下一步。最新关键结论是：[有限窗口能降低累计输入，最大单批仍未改善](<研究记录 Research Record/2026-11-15 有限窗口收益与二维独立作用.md>)；强一维对照以同页的实际完成状态为准。
+先读[研究统合报告](<研究报告 Research Report/2026-11-14 MBPE 研究统合报告.md>)了解已知结果，再从[研究计划](<研究计划 Research Plan/研究计划 Research Plan MBPE.md>)看下一步。最新关键结论是：[有限窗口能降低累计输入，最大单批仍未改善](<研究记录 Research Record/2026-11-15 有限窗口收益与二维独立作用.md>)；强一维对照以同页的实际完成状态为准。
 
 ## 按问题查资料
 
 | 要找什么 | 入口与职责 |
 | --- | --- |
 | 项目与工作约定 | [项目说明](../README.md) · [REPO](../REPO.md) · [研究脚本](../studies/README.md) |
-| 机制、工程与前人研究 | [调研 Search](<调研 Search/README.md>)：通用调研与文献调研各有正文 |
-| 系统职责与源码组织 | [设计 Design](<设计 Design/README.md>)：架构设计、代码结构设计 |
-| 接下来验证什么、实现什么 | [计划 Plan](<计划 Plan/README.md>)：研究计划、开发计划及历史存档 |
+| 机制与工程方案 | [通用调研](<通用调研 General Search/README.md>)：机制、条件和直接依据 |
+| 前人研究与证据 | [文献调研](<文献调研 Literature Search/README.md>)：正文、大纲、索引与阅读深度 |
+| 系统职责与质量边界 | [代码架构设计](<代码架构设计 Code Architecture Design/README.md>) |
+| 源码模块与依赖 | [代码结构设计](<代码结构设计 Code Structure Design/README.md>) |
+| 接下来验证什么 | [研究计划](<研究计划 Research Plan/README.md>)：研究问题、假设、对照及历史协议 |
+| 接下来实现什么 | [开发计划](<开发计划 Development Plan/README.md>)：工程任务、依赖和验收 |
 | 实现是否符合合同、还有什么问题 | [开发验证 Development Validation](<开发验证 Development Validation/README.md>)：实际测试/CI 入口及活动缺陷 |
 | 证据支持哪些判断 | [研究记录 Research Record](<研究记录 Research Record/README.md>)：结论、条件和未验证项 |
 | 跨实验收获 | [研究报告 Research Report](<研究报告 Research Report/>)：按日期统合结论，链接研究记录 |
@@ -376,6 +379,6 @@ WikiText-2 补测原字节与一阶差分、普通与最短切分，并复跑原
 - [RGB 等容量输入实现与 CPU 验证](<开发记录 Development Record/2026-11-14 RGB等容量输入实现与CPU验证.md>)
 - [独立 RGB 原始运行证据](<运行记录 Run Record/2026-11-14 RGB独立样本等容量输入对照.md>)
 - [旧 CPU 交接](<开发记录 Development Record/2026-11-12 MBPE-CPU交接给Codex.md>)：保留当时状态，当前安排以研究计划为准
-- [历史方案和旧计划](<计划 Plan/计划存档 Plan Archive/README.md>)：不作为当前待办或执行授权
+- [历史方案和旧计划](<研究计划 Research Plan/计划存档 Plan Archive/README.md>)：不作为当前待办或执行授权
 
 目录与日期记录保留历史事实；导航只展示当前入口和最近接续，不再重复铺满所有批次。运行证据、研究结论、综合报告保持各自分工。

@@ -2,7 +2,7 @@
 
 ## 目标和阶段
 
-MBPE 的当前目标是在有限整数格点上学习 BPE 规则、编码和逐格还原，并让一维扫描、Elsner 基线和任意形状候选可以同口径比较。可安装的张量 BPE 已按职责归入 structure 和 flow，任意形状候选仍在研究脚本中。科学依据见[文献调研](<../调研 Search/文献调研 Literature Search/文献调研 Literature Search MBPE.md>)。工程比较见[通用调研](<../调研 Search/通用调研 General Search/通用调研 General Search MBPE.md>)。
+MBPE 的当前目标是在有限整数格点上学习 BPE 规则、编码和逐格还原，并让一维扫描、Elsner 基线和任意形状候选可以同口径比较。可安装的张量 BPE 已按职责归入 structure 和 flow，任意形状候选仍在研究脚本中。科学依据见[文献调研](<../文献调研 Literature Search/文献调研 Literature Search MBPE.md>)。工程比较见[通用调研](<../通用调研 General Search/通用调研 General Search MBPE.md>)。
 
 ## 两柱与研究边界
 
@@ -38,10 +38,10 @@ flowchart LR
 
 原像素、可逆预测残差、BPE 规则与向量打包是独立职责：变换恢复整数格子，词表恢复残差或像素，打包恢复符号流，研究入口冻结配置并计费。已有 `native_residual_bpe.py` 与 `residual_embedding_capacity.py` 在 `studies/` 实现左差分对照和字节值 BF16 往返，未进入核心包，也未接入神经网络。 [已有位置收益](<../研究记录 Research Record/2026-11-14 差分BPE打包后的输入位置收益.md>)
 
-独立 RGB 入口已由 `rgb_input_codec.py` 与 `rgb_capacity_study.py` 承接：变换/打包与研究装配分开，实际 CPU BF16 输入逐格还原，主容量从保存位模式独立解码。本轮新增真实 CPU batch；强一维输入已补实现并运行验收，任意形状预测及逐图模式选择仍待实现。输入张量字节、完整文件字节和任务效果分别判断。 [研究协议](<../计划 Plan/研究计划 Research Plan MBPE.md>) · [工程待办](<../计划 Plan/开发计划 Development Plan MBPE.md>)
+独立 RGB 入口已由 `rgb_input_codec.py` 与 `rgb_capacity_study.py` 承接：变换/打包与研究装配分开，实际 CPU BF16 输入逐格还原，主容量从保存位模式独立解码。本轮新增真实 CPU batch；强一维输入已补实现并运行验收，任意形状预测及逐图模式选择仍待实现。输入张量字节、完整文件字节和任务效果分别判断。 [研究协议](<../研究计划 Research Plan/研究计划 Research Plan MBPE.md>) · [工程待办](<../开发计划 Development Plan/开发计划 Development Plan MBPE.md>)
 
-下一阶段的有限窗口组批属于研究装配职责：冻结的单图编解码和词表保持独立，组批层负责有限缓存、稳定排序、padding、样本顺序恢复与必要辅助张量的计量。该入口已实现真实 BF16 batch、mask/长度、序列化及独立还原，当前实验证据按日期记录验收；没有执行神经网络批量模型。主指标的变化和实验判据见[研究计划](<../计划 Plan/研究计划 Research Plan MBPE.md>)。
+下一阶段的有限窗口组批属于研究装配职责：冻结的单图编解码和词表保持独立，组批层负责有限缓存、稳定排序、padding、样本顺序恢复与必要辅助张量的计量。该入口已实现真实 BF16 batch、mask/长度、序列化及独立还原，当前实验证据按日期记录验收；没有执行神经网络批量模型。主指标的变化和实验判据见[研究计划](<../研究计划 Research Plan/研究计划 Research Plan MBPE.md>)。
 
 ## 迁移与验收
 
-职责迁移已完成。离线回归覆盖合成 CPU 往返、顺序和并列、持久化 v1、符号上限和 CLI 入口。支持环境中的安装冒烟单独验收。研究算法、计分和输出格式的改变独立立项。具体模块映射和测试结构见[代码结构设计](<代码结构设计 Code Structure Design MBPE.md>)。
+职责迁移已完成。离线回归覆盖合成 CPU 往返、顺序和并列、持久化 v1、符号上限和 CLI 入口。支持环境中的安装冒烟单独验收。研究算法、计分和输出格式的改变独立立项。具体模块映射和测试结构见[代码结构设计](<../代码结构设计 Code Structure Design/代码结构设计 Code Structure Design MBPE.md>)。
