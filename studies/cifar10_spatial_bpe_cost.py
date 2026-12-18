@@ -23,7 +23,7 @@ PREFIX = Path("tmp/2026-12-02-cifar-bpe80-prefix/run")
 TRAIN = Path("tmp/2026-12-04-cifar-dense512-pilot/gpu")
 PREVIOUS = Path("tmp/2026-12-04-cifar-paid-bpe-subset/evaluated-r02")
 GALLERY = Path("tmp/2026-12-04-cifar-codec-drift")
-PLAN = Path("docs/计划 Plan/研究专题 Research Topics/CIFAR-10 生成 Scaling Law.md")
+PLAN = Path("docs/CIFAR-10 生成 Scaling Law.md")
 SIZE, SPAN, CLASSES = 3072, 6, 768
 METRICS = ("same_pixel_edges", "horizontal_edges", "other_row_edges",
            "within_block_row_edges", "block_fold_edges", "band_wrap_edges",

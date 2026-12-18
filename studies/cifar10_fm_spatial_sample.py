@@ -20,7 +20,7 @@ from rust_bpe_bytes import decode_rows
 
 SOURCE = Path("tmp/2026-12-04-cifar-spatial512/run")
 LIBRARY = Path("tmp/2026-12-04-cifar-rust-reach/reach_index.dll")
-PLAN = Path("docs/计划 Plan/研究专题 Research Topics/CIFAR-10 生成 Scaling Law.md")
+PLAN = Path("docs/CIFAR-10 生成 Scaling Law.md")
 SEGMENT, TARGET, CLASSES = 6, 3072, 768
 WEIGHT_SEED, FLOW_SEED = 419200601, 419200610
 FIT_ORDER = (0, 26, 53, 79)

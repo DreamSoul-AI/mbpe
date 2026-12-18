@@ -21,7 +21,7 @@ from rust_bpe_bytes import pack_text
 
 ARCHIVE = Path("tmp/2026-12-04-cifar-noise-length/run")
 VOCAB = Path("tmp/2026-12-02-cifar-bpe80-prefix/run/prefix-512.json")
-PLAN = Path("docs/计划 Plan/研究专题 Research Topics/CIFAR-10 生成 Scaling Law.md")
+PLAN = Path("docs/CIFAR-10 生成 Scaling Law.md")
 WEIGHT_SEED, BANK_SEED, FLOW_SEED = 291203710, 291203720, 291203730
 DRAWS, SAMPLES, SIZE = 256, 8, 3072
 
