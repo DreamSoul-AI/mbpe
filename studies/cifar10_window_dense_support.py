@@ -15,7 +15,7 @@ RUN = Path("tmp/2026-12-01-cifar10-dense-support")
 FIRST, STEP, PER_IMAGE, PHASE_MULTIPLIER, PHASE_ADD = 384, 112, 24, 37, 19
 OVERLAP_CANDIDATES, PROBE_IMAGE_COUNT = 16, 60
 BATCH = history.BATCH
-PLAN = Path("docs/计划 Plan/研究专题 Research Topics/真实重切与损失引导选词.md")
+PLAN = Path("docs/真实重切与损失引导选词.md")
 
 
 def save_npz(path, **values):

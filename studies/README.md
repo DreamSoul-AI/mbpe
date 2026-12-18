@@ -1,88 +1,88 @@
 # MBPE 研究脚本
 
-[MED 前缀诊断](cifar10_med_visible_prefix.py)在同一隐藏带比较正确前缀、异图、同图错位和局部替换。[供体配对统计](cifar10_med_visible_prefix_stats.py)与[全供体查询](cifar10_med_visible_prefix_query.py)复用原模型和真实目标。[运行与只读复验](<../docs/运行记录 Run Record/2026-12-13 MED可见前缀条件CPU.md>)。
+[MED 前缀诊断](cifar10_med_visible_prefix.py)在同一隐藏带比较正确前缀、异图、同图错位和局部替换。[供体配对统计](cifar10_med_visible_prefix_stats.py)与[全供体查询](cifar10_med_visible_prefix_query.py)复用原模型和真实目标。[运行与只读复验](<../docs/记录 Records/运行记录 Run Record/2026-12-13 MED可见前缀条件CPU.md>)。
 
-[三通道 MED 初始化复验](cifar10_med_triplet_replica.py)只改变权重初始化，复用原 B2 与揭示时钟，保留两组零步、同更新桥及同预算端点。[CPU 运行与只读核验](<../docs/运行记录 Run Record/2026-12-13 同像素三通道MED第二初始化CPU.md>)。
+[三通道 MED 初始化复验](cifar10_med_triplet_replica.py)只改变权重初始化，复用原 B2 与揭示时钟，保留两组零步、同更新桥及同预算端点。[CPU 运行与只读核验](<../docs/记录 Records/运行记录 Run Record/2026-12-13 同像素三通道MED第二初始化CPU.md>)。
 
-[三通道 MED 同预算先导](cifar10_med_triplet_flow.py)复用自然 MED 和已验零步，保留三通道 12/75 步训练桥、全图采样与配对统计。[运行与只读复核](<../docs/运行记录 Run Record/2026-12-13 MED三通道单种子CPU.md>)。
+[三通道 MED 同预算先导](cifar10_med_triplet_flow.py)复用自然 MED 和已验零步，保留三通道 12/75 步训练桥、全图采样与配对统计。[运行与只读复核](<../docs/记录 Records/运行记录 Run Record/2026-12-13 MED三通道单种子CPU.md>)。
 
-[同像素三通道](cifar10_med_triplet.py)在现有全局注意力上核算三次独立分类的完整费用，复用 MED1 帧格式和原 16 带请求。[运行与重放](<../docs/运行记录 Run Record/2026-12-13 MED三通道零更新CPU.md>)。
+[同像素三通道](cifar10_med_triplet.py)在现有全局注意力上核算三次独立分类的完整费用，复用 MED1 帧格式和原 16 带请求。[运行与重放](<../docs/记录 Records/运行记录 Run Record/2026-12-13 MED三通道零更新CPU.md>)。
 
-[同池 B2 选词](cifar10_b2_select.py)比较最短解析的删除代价，按[真实前反向](cifar10_b2_eval.py)和[整数费用界](cifar10_b2_certificate.py)验收。[运行与原件](<../docs/运行记录 Run Record/2026-12-13 同池B2选词CPU.md>)。
+[同池 B2 选词](cifar10_b2_select.py)比较最短解析的删除代价，按[真实前反向](cifar10_b2_eval.py)和[整数费用界](cifar10_b2_certificate.py)验收。[运行与原件](<../docs/记录 Records/运行记录 Run Record/2026-12-13 同池B2选词CPU.md>)。
 
 读取 SVHN MAT 源文件需要研究环境中的 SciPy；该依赖在读取时才导入，冻结选样、编解码与离线单测不因缺少 MAT 读取依赖而无法导入。项目 CPU CI 继续采用原有固定依赖，不为此安装整套研究环境。
 
 这里存放一维与多维 BPE 对照、官方基线包装和研究候选。各批次共用同一层的助手，便于按原文件名复现和追查依赖。可安装的核心包位于 [src/mbpe](../src/mbpe/)。
 
-[MED 零游程](cifar10_med_zero.py)对照原 MED 和横纵双元。[独立标准库读端](cifar10_med_zero_read.py)将单帧 ZR01 恢复为 RGB8。[运行](<../docs/运行记录 Run Record/2026-12-13 MED零游程CPU.md>)。
+[MED 零游程](cifar10_med_zero.py)对照原 MED 和横纵双元。[独立标准库读端](cifar10_med_zero_read.py)将单帧 ZR01 恢复为 RGB8。[运行](<../docs/记录 Records/运行记录 Run Record/2026-12-13 MED零游程CPU.md>)。
 
-[MED 双元同预算小试](cifar10_med_domino_flow.py)按冻结输入核真实训练、自由生成、同更新桥与方向分账。[运行](<../docs/运行记录 Run Record/2026-12-13 MED双元单种子CPU.md>)。
+[MED 双元同预算小试](cifar10_med_domino_flow.py)按冻结输入核真实训练、自由生成、同更新桥与方向分账。[运行](<../docs/记录 Records/运行记录 Run Record/2026-12-13 MED双元单种子CPU.md>)。
 
-[MED 双元空画布](cifar10_med_domino_draw.py)核 16 步有序生成、自然 MED 对照、动态 B2 与固定形状的费用，拟合侧只做无梯度前向。[运行](<../docs/运行记录 Run Record/2026-12-13 MED双元空画布CPU.md>)。
+[MED 双元空画布](cifar10_med_domino_draw.py)核 16 步有序生成、自然 MED 对照、动态 B2 与固定形状的费用，拟合侧只做无梯度前向。[运行](<../docs/记录 Records/运行记录 Run Record/2026-12-13 MED双元空画布CPU.md>)。
 
-[MED 与双元四臂](cifar10_med_domino.py)核原图对、字典额度、完整头与打散反方。[独立流式读端](cifar10_med_domino_read.py)仅用标准库读取自包含文件。[运行](<../docs/运行记录 Run Record/2026-12-13 MED双元词四臂CPU.md>)。
+[MED 与双元四臂](cifar10_med_domino.py)核原图对、字典额度、完整头与打散反方。[独立流式读端](cifar10_med_domino_read.py)仅用标准库读取自包含文件。[运行](<../docs/记录 Records/运行记录 Run Record/2026-12-13 MED双元词四臂CPU.md>)。
 
-[二维双元词重切](cifar10_rect_domino.py)用固定字典核横纵邻接、最大匹配、实码回读、全局注意力前反向及并列方向界。[运行](<../docs/运行记录 Run Record/2026-12-13 矩形双元重切CPU.md>)。
+[二维双元词重切](cifar10_rect_domino.py)用固定字典核横纵邻接、最大匹配、实码回读、全局注意力前反向及并列方向界。[运行](<../docs/记录 Records/运行记录 Run Record/2026-12-13 矩形双元重切CPU.md>)。
 
-[跨通道供体对照](cifar10_fm_rgb_donors.py)在同一批原生词槽比较整词与分通道搬运，核空间及 RGB 联合关系。[运行](<../docs/运行记录 Run Record/2026-12-13 BPE通道供体CPU.md>)。
+[跨通道供体对照](cifar10_fm_rgb_donors.py)在同一批原生词槽比较整词与分通道搬运，核空间及 RGB 联合关系。[运行](<../docs/记录 Records/运行记录 Run Record/2026-12-13 BPE通道供体CPU.md>)。
 
-[固定生成词流的通道内置换](cifar10_fm_word_order.py)绑定原生 ID、复核 RGB8、干预幅度和配对区间。[运行](<../docs/运行记录 Run Record/2026-12-13 BPE词内次序负控CPU.md>)。
+[固定生成词流的通道内置换](cifar10_fm_word_order.py)绑定原生 ID、复核 RGB8、干预幅度和配对区间。[运行](<../docs/记录 Records/运行记录 Run Record/2026-12-13 BPE词内次序负控CPU.md>)。
 
-[三种子零更新与训练增量](cifar10_fm_seed_init.py)在 CPU 重建训练首批与 72 个零更新端点，配对 120 个历史 RGB8，分列训练和交付。[运行](<../docs/运行记录 Run Record/2026-12-13 三种子零更新CPU.md>)。
+[三种子零更新与训练增量](cifar10_fm_seed_init.py)在 CPU 重建训练首批与 72 个零更新端点，配对 120 个历史 RGB8，分列训练和交付。[运行](<../docs/记录 Records/运行记录 Run Record/2026-12-13 三种子零更新CPU.md>)。
 
-[五路零更新](cifar10_five_init.py)核生成器初始化，沿原入口输出 60 张 RGB8，配对原两档及纯解码反方。[运行](<../docs/运行记录 Run Record/2026-12-13 五路零更新CPU.md>)。
+[五路零更新](cifar10_five_init.py)核生成器初始化，沿原入口输出 60 张 RGB8，配对原两档及纯解码反方。[运行](<../docs/记录 Records/运行记录 Run Record/2026-12-13 五路零更新CPU.md>)。
 
-[固定几何的矩形词负载](cifar10_tile_payload.py)读取历史 T8R1 词流，冻结放置与费用后核同形近频置换、逆映射正控和保色打散。[运行](<../docs/运行记录 Run Record/2026-12-13 矩形词负载错配CPU.md>)。
+[固定几何的矩形词负载](cifar10_tile_payload.py)读取历史 T8R1 词流，冻结放置与费用后核同形近频置换、逆映射正控和保色打散。[运行](<../docs/记录 Records/运行记录 Run Record/2026-12-13 矩形词负载错配CPU.md>)。
 
-[分区矩形词的拟合组概率](cifar10_tile_prior.py)冻结两轮初态和终态，按当前合法组与剩余通道字节分配概率，检查真前缀和自然生成的差别。[运行](<../docs/运行记录 Run Record/2026-12-13 分区矩形词组概率校准CPU.md>)。
+[分区矩形词的拟合组概率](cifar10_tile_prior.py)冻结两轮初态和终态，按当前合法组与剩余通道字节分配概率，检查真前缀和自然生成的差别。[运行](<../docs/记录 Records/运行记录 Run Record/2026-12-13 分区矩形词组概率校准CPU.md>)。
 
-[分区初始化复验](cifar10_tile_init.py)仅更换网络初值，复核两轮训练与零更新分差、费用和真前缀上的组内与组间预测。[运行](<../docs/运行记录 Run Record/2026-12-13 分区矩形词第二初始化CPU.md>)。
+[分区初始化复验](cifar10_tile_init.py)仅更换网络初值，复核两轮训练与零更新分差、费用和真前缀上的组内与组间预测。[运行](<../docs/记录 Records/运行记录 Run Record/2026-12-13 分区矩形词第二初始化CPU.md>)。
 
-[分区有序揭示流](cifar10_tile_flow.py)按公开物理时钟生成原字节与矩形词，核对无答案前缀、全行头、实际训练、同身份 RGB8 和零更新反证。[运行证据](<../docs/运行记录 Run Record/2026-12-13 分区矩形词与原字节训练CPU.md>)。
+[分区有序揭示流](cifar10_tile_flow.py)按公开物理时钟生成原字节与矩形词，核对无答案前缀、全行头、实际训练、同身份 RGB8 和零更新反证。[运行证据](<../docs/记录 Records/运行记录 Run Record/2026-12-13 分区矩形词与原字节训练CPU.md>)。
 
-[8×8 分区矩形词](cifar10_rect_tile8.py)复用冻结字典，检查同分区串行和活区批处理的独立随机流、像素、矩阵乘与控制费用。[运行证据](<../docs/运行记录 Run Record/2026-12-13 矩形词活区批处理CPU.md>)。
+[8×8 分区矩形词](cifar10_rect_tile8.py)复用冻结字典，检查同分区串行和活区批处理的独立随机流、像素、矩阵乘与控制费用。[运行证据](<../docs/记录 Records/运行记录 Run Record/2026-12-13 矩形词活区批处理CPU.md>)。
 
-[矩形词首空位采样](cifar10_rect_draw.py)使用冻结字典和公开随机源验证自然终止、取反反事实与完整 RGB8 费用。[执行记录](<../docs/运行记录 Run Record/2026-12-13 矩形词首空位采样CPU.md>)。
+[矩形词首空位采样](cifar10_rect_draw.py)使用冻结字典和公开随机源验证自然终止、取反反事实与完整 RGB8 费用。[执行记录](<../docs/记录 Records/运行记录 Run Record/2026-12-13 矩形词首空位采样CPU.md>)。
 
-[RGB 小矩形与一维 BPE 实付对照](cifar10_rect_attention.py)从 80 图学习同色邻接规则，逐图写读真实位流，按形状门执行 CPU 前反向。[复验入口](<../docs/运行记录 Run Record/2026-12-13 RGB矩形词全局注意力CPU.md>)。
+[RGB 小矩形与一维 BPE 实付对照](cifar10_rect_attention.py)从 80 图学习同色邻接规则，逐图写读真实位流，按形状门执行 CPU 前反向。[复验入口](<../docs/记录 Records/运行记录 Run Record/2026-12-13 RGB矩形词全局注意力CPU.md>)。
 
-[单头全局注意力加宽](cifar10_attention_width.py)绑定原两臂真实词流，实测 384 维前反向并复核 24 维费用与宽度交点。[执行记录](<../docs/运行记录 Run Record/2026-12-13 单头全局注意力加宽CPU.md>)。
+[单头全局注意力加宽](cifar10_attention_width.py)绑定原两臂真实词流，实测 384 维前反向并复核 24 维费用与宽度交点。[执行记录](<../docs/记录 Records/运行记录 Run Record/2026-12-13 单头全局注意力加宽CPU.md>)。
 
-[全局注意力四词表](cifar10_attention_768.py)复验冻结 768 类频次 BPE 和 Unigram，分解词表头、实付长度与峰值。[运行记录](<../docs/运行记录 Run Record/2026-12-13 全局注意力四词表CPU.md>)。
+[全局注意力四词表](cifar10_attention_768.py)复验冻结 768 类频次 BPE 和 Unigram，分解词表头、实付长度与峰值。[运行记录](<../docs/记录 Records/运行记录 Run Record/2026-12-13 全局注意力四词表CPU.md>)。
 
-[全局与窗口注意力](cifar10_attention_cross.py)逐一跟踪前反向矩阵乘和张量存储，对比 256 与 1,280 类读出。[实跑和拒收范围](<../docs/运行记录 Run Record/2026-12-13 全局注意力矩阵与词表头CPU.md>)。
+[全局与窗口注意力](cifar10_attention_cross.py)逐一跟踪前反向矩阵乘和张量存储，对比 256 与 1,280 类读出。[实跑和拒收范围](<../docs/记录 Records/运行记录 Run Record/2026-12-13 全局注意力矩阵与词表头CPU.md>)。
 
-[固定块揭示](cifar10_fm_block_reveal.py)按公开时钟逐批只投影当步坐标，保留原图历史与无答案滚动两条路径。[复核与费用](<../docs/运行记录 Run Record/2026-12-13 固定块揭示与稀疏头CPU.md>)。
+[固定块揭示](cifar10_fm_block_reveal.py)按公开时钟逐批只投影当步坐标，保留原图历史与无答案滚动两条路径。[复核与费用](<../docs/记录 Records/运行记录 Run Record/2026-12-13 固定块揭示与稀疏头CPU.md>)。
 
-[显式掩蔽三臂](cifar10_fm_visible_mask.py)将原坐标映回压缩槽，逐缺字节读出 256 类并核对全量头梯度。[逐图实付](<../docs/运行记录 Run Record/2026-12-13 显式掩蔽三臂CPU.md>)。
+[显式掩蔽三臂](cifar10_fm_visible_mask.py)将原坐标映回压缩槽，逐缺字节读出 256 类并核对全量头梯度。[逐图实付](<../docs/记录 Records/运行记录 Run Record/2026-12-13 显式掩蔽三臂CPU.md>)。
 
-[转义末步条件律](cifar10_fm_escape_exact.py)复用真实末步 logits，对比两态局部可达与加权后缀，核双向 KL、亲和和同随机流 RGB8。[运行原件](<../docs/运行记录 Run Record/2026-12-13 转义末步精确条件CPU.md>)。
+[转义末步条件律](cifar10_fm_escape_exact.py)复用真实末步 logits，对比两态局部可达与加权后缀，核双向 KL、亲和和同随机流 RGB8。[运行原件](<../docs/记录 Records/运行记录 Run Record/2026-12-13 转义末步精确条件CPU.md>)。
 
-[转义差分归档读端](cifar10_fm_escape_read.py)核试验权重、计费和两态语法，在同一 CPU 上实际出图并配对评分。[运行原件](<../docs/运行记录 Run Record/2026-12-13 转义差分归档与CPU出图.md>)。
+[转义差分归档读端](cifar10_fm_escape_read.py)核试验权重、计费和两态语法，在同一 CPU 上实际出图并配对评分。[运行原件](<../docs/记录 Records/运行记录 Run Record/2026-12-13 转义差分归档与CPU出图.md>)。
 
-[中心裁片四格](cifar10_fm_crop_budget.py)核固定 BPE-80 词表在 16×16 中心原值和 32×32 全图上的训练与生成卷积，保留档内配对和最短切分下界。见[运行记录](<../docs/运行记录 Run Record/2026-12-13 CIFAR-10 中心裁片四格 CPU.md>)。
+[中心裁片四格](cifar10_fm_crop_budget.py)核固定 BPE-80 词表在 16×16 中心原值和 32×32 全图上的训练与生成卷积，保留档内配对和最短切分下界。见[运行记录](<../docs/记录 Records/运行记录 Run Record/2026-12-13 CIFAR-10 中心裁片四格 CPU.md>)。
 
-[条件采样诊断](cifar10_fm_hole_conditional.py)单独保留公开可见段，仅更新缺段并逐段约束到目标字节数。[接线复核](cifar10_fm_hole_connectivity.py)追踪可见值到缺段分数的卷积路径。见[运行与复算](<../docs/运行记录 Run Record/2026-12-13 CIFAR-10 条件缺块恢复 CPU.md>)。
+[条件采样诊断](cifar10_fm_hole_conditional.py)单独保留公开可见段，仅更新缺段并逐段约束到目标字节数。[接线复核](cifar10_fm_hole_connectivity.py)追踪可见值到缺段分数的卷积路径。见[运行与复算](<../docs/记录 Records/运行记录 Run Record/2026-12-13 CIFAR-10 条件缺块恢复 CPU.md>)。
 
-[缺块恢复资格](cifar10_fm_hole_qualification.py)验证可见片段切分、反事实输入与原生无条件端点的已知像素保留情况。见[两图运行记录](<../docs/运行记录 Run Record/2026-12-13 CIFAR-10 缺块恢复资格 CPU.md>)。
+[缺块恢复资格](cifar10_fm_hole_qualification.py)验证可见片段切分、反事实输入与原生无条件端点的已知像素保留情况。见[两图运行记录](<../docs/记录 Records/运行记录 Run Record/2026-12-13 CIFAR-10 缺块恢复资格 CPU.md>)。
 
-[五路共同 VQ 处理](cifar10_fm_common_vq.py)保留同一编码向量、最近码及两支 RGB8。[配对与支持核验](cifar10_fm_common_vq_stats.py)复用冻结覆盖和重抽口径。见[运行记录](<../docs/运行记录 Run Record/2026-12-13 CIFAR-10 五路共同 VQ 量化 CPU.md>)。
+[五路共同 VQ 处理](cifar10_fm_common_vq.py)保留同一编码向量、最近码及两支 RGB8。[配对与支持核验](cifar10_fm_common_vq_stats.py)复用冻结覆盖和重抽口径。见[运行记录](<../docs/记录 Records/运行记录 Run Record/2026-12-13 CIFAR-10 五路共同 VQ 量化 CPU.md>)。
 
-[五路共同 VAE 往返](cifar10_fm_common_vae.py)核对原生图和参考后提取冻结特征。[配对评分](cifar10_fm_common_vae_stats.py)计算两侧开关和重复往返，[敏感性核验](cifar10_fm_common_vae_checks.py)复算交互、参考支持和原低通输入。见[运行记录](<../docs/运行记录 Run Record/2026-12-13 CIFAR-10 五路共同 VAE 投影 CPU.md>)。
+[五路共同 VAE 往返](cifar10_fm_common_vae.py)核对原生图和参考后提取冻结特征。[配对评分](cifar10_fm_common_vae_stats.py)计算两侧开关和重复往返，[敏感性核验](cifar10_fm_common_vae_checks.py)复算交互、参考支持和原低通输入。见[运行记录](<../docs/记录 Records/运行记录 Run Record/2026-12-13 CIFAR-10 五路共同 VAE 投影 CPU.md>)。
 
-[MED 末步配对](cifar10_med_last_pair.py)只从拟合图估计共享分位的概率。[原生回放和三臂分支](cifar10_med_last_generate.py)保留同一末步读出，[分板评分](cifar10_med_last_score.py)按身份配对。见[运行记录](<../docs/运行记录 Run Record/2026-12-13 CIFAR-10 MED 末步邻接耦合 CPU.md>)
+[MED 末步配对](cifar10_med_last_pair.py)只从拟合图估计共享分位的概率。[原生回放和三臂分支](cifar10_med_last_generate.py)保留同一末步读出，[分板评分](cifar10_med_last_score.py)按身份配对。见[运行记录](<../docs/记录 Records/运行记录 Run Record/2026-12-13 CIFAR-10 MED 末步邻接耦合 CPU.md>)
 
-[单点传播](cifar10_joint_propagation.py)、[残差与末段检验](cifar10_joint_mechanism.py)、[重置实码](cifar10_joint_reset.py)和[已存轨迹复算](cifar10_joint_trajectory.py)复用同一批已见图与生成端点。见[运行记录](<../docs/运行记录 Run Record/2026-12-13 CIFAR-10 残差传播 CPU.md>)。
+[单点传播](cifar10_joint_propagation.py)、[残差与末段检验](cifar10_joint_mechanism.py)、[重置实码](cifar10_joint_reset.py)和[已存轨迹复算](cifar10_joint_trajectory.py)复用同一批已见图与生成端点。见[运行记录](<../docs/记录 Records/运行记录 Run Record/2026-12-13 CIFAR-10 残差传播 CPU.md>)。
 
-[联合定点预测](cifar10_joint_pixel_codec.py)与[真实码流验证](cifar10_med_joint.py)固定邻域与整数量化。[门后训练及出图](cifar10_fm_joint_pixel.py)和[配对评分](cifar10_fm_joint_score.py)只用已见开发角色。见[命令及原件](<../docs/运行记录 Run Record/2026-12-12 CIFAR-10 联合定点预测 CPU.md>)
+[联合定点预测](cifar10_joint_pixel_codec.py)与[真实码流验证](cifar10_med_joint.py)固定邻域与整数量化。[门后训练及出图](cifar10_fm_joint_pixel.py)和[配对评分](cifar10_fm_joint_score.py)只用已见开发角色。见[命令及原件](<../docs/记录 Records/运行记录 Run Record/2026-12-12 CIFAR-10 联合定点预测 CPU.md>)
 
-[768 类词表实训](cifar10_fm_unigram.py)核对两份冻结词流后训练。[原生出图](cifar10_fm_unigram_rgb.py)使用各自及交叉词数。[同图评分](cifar10_fm_unigram_score.py)和[条件概率复核](cifar10_fm_unigram_mechanism.py)只读已见开发角色。见[命令与复核](<../docs/运行记录 Run Record/2026-12-12 CIFAR-10 768 类双词表离散流 CPU.md>)。
+[768 类词表实训](cifar10_fm_unigram.py)核对两份冻结词流后训练。[原生出图](cifar10_fm_unigram_rgb.py)使用各自及交叉词数。[同图评分](cifar10_fm_unigram_score.py)和[条件概率复核](cifar10_fm_unigram_mechanism.py)只读已见开发角色。见[命令与复核](<../docs/记录 Records/运行记录 Run Record/2026-12-12 CIFAR-10 768 类双词表离散流 CPU.md>)。
 
-[已见图校准](cifar10_fm_material_anchors.py)冻结互斥真图面板、受控损伤与原读端特征。[同参考差值](cifar10_fm_material_score.py)按配对身份和重复供体分别复核，只形成开发候选。见[校准命令与原件](<../docs/运行记录 Run Record/2026-12-12 CIFAR-10 实质差异锚校准运行.md>)。
+[已见图校准](cifar10_fm_material_anchors.py)冻结互斥真图面板、受控损伤与原读端特征。[同参考差值](cifar10_fm_material_score.py)按配对身份和重复供体分别复核，只形成开发候选。见[校准命令与原件](<../docs/记录 Records/运行记录 Run Record/2026-12-12 CIFAR-10 实质差异锚校准运行.md>)。
 
-[Hilbert 块扫描与学表](cifar10_fm_hilbert.py)逐图复原物理像素邻域，训练同预算原字节与 BPE 对照。[完整 RGB8 出图与配对分析](cifar10_fm_hilbert_rgb.py)复用核验后的行序权重和端点。见[命令与成本](<../docs/运行记录 Run Record/2026-12-12 CIFAR-10 Hilbert 块扫描运行.md>)。
+[Hilbert 块扫描与学表](cifar10_fm_hilbert.py)逐图复原物理像素邻域，训练同预算原字节与 BPE 对照。[完整 RGB8 出图与配对分析](cifar10_fm_hilbert_rgb.py)复用核验后的行序权重和端点。见[命令与成本](<../docs/记录 Records/运行记录 Run Record/2026-12-12 CIFAR-10 Hilbert 块扫描运行.md>)。
 
-[去噪选词](cifar10_fm_denoise_merges.py)用冻结原字节离散流逐位置比较邻居干预，先拟合并冻结词表，再核开发门。[同预算训练与出图](cifar10_fm_denoise_trial.py)接收过门结果和固定身份，分别保存真实 RGB8、费用和配对分数。见[运行命令与复核](<../docs/运行记录 Run Record/2026-12-12 CIFAR-10 去噪相邻字节选词运行.md>)。
+[去噪选词](cifar10_fm_denoise_merges.py)用冻结原字节离散流逐位置比较邻居干预，先拟合并冻结词表，再核开发门。[同预算训练与出图](cifar10_fm_denoise_trial.py)接收过门结果和固定身份，分别保存真实 RGB8、费用和配对分数。见[运行命令与复核](<../docs/记录 Records/运行记录 Run Record/2026-12-12 CIFAR-10 去噪相邻字节选词运行.md>)。
 
 | 文件 | 职责 |
 | --- | --- |
@@ -314,16 +314,16 @@
 | `rgb_linear_codec.py`、`rgb_linear_study.py` | 按行/按列/蛇形/Hilbert 的 RGB 接口、验证选强一维与二维等容量对照 |
 | `mnist_linear_huffman_study.py` | MNIST 原灰度按行一维规则学习、验证码表、全量测试长度及完整 Huffman 文件独立还原 |
 | `rgb_large_vocab_study.py` | 固定 RGB 差分按列扫描、256至150000规则前缀、逐图长度及独立 token 流还原；复用本地 tokenizers，资源守护只约束本任务 |
-| [cifar10_rgb_bpe_pilot.py](cifar10_rgb_bpe_pilot.py) | 从本地 CIFAR-10 训练批冻结互斥图像，比较原值与可逆 RGB 候选，保存等预算词表和可独立解码的 MBPG 文件。 [命令与运行证据](<../docs/运行记录 Run Record/2026-11-29 CIFAR-10原始RGB频次BPE运行.md>) |
-| [cifar10_rgb_bpe_scale.py](cifar10_rgb_bpe_scale.py) | 扩充先导的 CIFAR-10 学习池，固定 6,000 图、最多 60 万规则的共享词表前缀，配对比较普通 BPE 和最短切分并独立复原。 [命令与工件](<../docs/运行记录 Run Record/2026-11-29 CIFAR-10六千图六十万规则运行.md>) |
+| [cifar10_rgb_bpe_pilot.py](cifar10_rgb_bpe_pilot.py) | 从本地 CIFAR-10 训练批冻结互斥图像，比较原值与可逆 RGB 候选，保存等预算词表和可独立解码的 MBPG 文件。 [命令与运行证据](<../docs/记录 Records/运行记录 Run Record/2026-11-29 CIFAR-10原始RGB频次BPE运行.md>) |
+| [cifar10_rgb_bpe_scale.py](cifar10_rgb_bpe_scale.py) | 扩充先导的 CIFAR-10 学习池，固定 6,000 图、最多 60 万规则的共享词表前缀，配对比较普通 BPE 和最短切分并独立复原。 [命令与工件](<../docs/记录 Records/运行记录 Run Record/2026-11-29 CIFAR-10六千图六十万规则运行.md>) |
 
-RGB 对照采用 `freeze`、`fit`、`evaluate`、`seal`、`decode`、`summarize` 分阶段入口。数据和词表冻结后不覆盖，实际执行使用冻结的源码快照。协议、计费、命令和逐格证据见[独立 RGB 运行记录](<../docs/运行记录 Run Record/2026-11-14 RGB独立样本等容量输入对照.md>)。
+RGB 对照采用 `freeze`、`fit`、`evaluate`、`seal`、`decode`、`summarize` 分阶段入口。数据和词表冻结后不覆盖，实际执行使用冻结的源码快照。协议、计费、命令和逐格证据见[独立 RGB 运行记录](<../docs/记录 Records/运行记录 Run Record/2026-11-14 RGB独立样本等容量输入对照.md>)。
 
-E4/E2 使用 `rgb_followup_inputs.py` 冻结互斥新切分，`rgb_batch_study.py` 的 prepare/encode/evaluate/choose/decode/summarize 与 `rgb_linear_study.py` 的 prepare/fit/evaluate/choose/decode/summarize 分阶段执行。必须先验证选择再打开对应测试池，不能重写封存选择。实际命令、数据位置及结果见[本轮运行记录](<../docs/运行记录 Run Record/2026-11-15 有限窗口组批与强一维CPU对照.md>)。
+E4/E2 使用 `rgb_followup_inputs.py` 冻结互斥新切分，`rgb_batch_study.py` 的 prepare/encode/evaluate/choose/decode/summarize 与 `rgb_linear_study.py` 的 prepare/fit/evaluate/choose/decode/summarize 分阶段执行。必须先验证选择再打开对应测试池，不能重写封存选择。实际命令、数据位置及结果见[本轮运行记录](<../docs/记录 Records/运行记录 Run Record/2026-11-15 有限窗口组批与强一维CPU对照.md>)。
 
-从仓库根调用研究脚本。历史命令里的 `src/<脚本名>.py` 改用 `studies/<脚本名>.py`，原记录中的输入、参数和产物路径仍按对应批次读取。当前实验边界、已有数据和结果从 [CPU 交接](<../docs/开发记录 Development Record/2026-11-12 MBPE-CPU交接给Codex.md>) 定位。搬迁后的离线检查使用 `python tests/run.py`。
+从仓库根调用研究脚本。历史命令里的 `src/<脚本名>.py` 改用 `studies/<脚本名>.py`，原记录中的输入、参数和产物路径仍按对应批次读取。当前实验边界、已有数据和结果从 [CPU 交接](<../docs/记录 Records/开发记录 Development Record/2026-11-12 MBPE-CPU交接给Codex.md>) 定位。搬迁后的离线检查使用 `python tests/run.py`。
 
-本机历史 `data/` 和 `results/` 已收至临时备份。复跑依赖这些路径的批次前，从备份复制回所需的输入或词表，位置和清单见[目录与运行产物整理](<../docs/开发记录 Development Record/2026-11-12 目录与运行产物整理.md>)。
+本机历史 `data/` 和 `results/` 已收至临时备份。复跑依赖这些路径的批次前，从备份复制回所需的输入或词表，位置和清单见[目录与运行产物整理](<../docs/记录 Records/开发记录 Development Record/2026-11-12 目录与运行产物整理.md>)。
 
 第 28–30 批在运行 SVHN 或 CelebA 对照时，分别用 `--svhn-test-grids` 和 `--celeba-test-grids` 传入相应的 `transcribed_data_og` 目录。第 29 批仅运行 `--only p13` 时可省略两项，第 30 批只需指定本次 `--jobs` 用到的格子目录。早期原件位置见相应运行记录。
 
@@ -331,74 +331,74 @@ E4/E2 使用 `rgb_followup_inputs.py` 冻结互斥新切分，`rgb_batch_study.p
 
 第 33 批读取已解出的 CelebA JPEG。用 `--source` 指定图像目录，用 `--out` 指定尚不存在的输出目录。每份 `.mbpe` 文件可由 `bpe_block_file.py <archive> <raw_out>` 独立解为按行存储的 uint8 格子，标准输出包含尺寸、张数和字节分项。格式使用共享词表和独立 zlib 块，适用于本批的稠密二值与四级方格。
 
-第 34 批的 `--source` 指向完整的第 33 批输出目录，`--out` 指定新目录。独立解码入口支持 zlib v1 与 Huffman v2。 [第 34 批命令与输入要求](<../docs/运行记录 Run Record/2026-11-13 第34批 固定切词编码对照.md>)
+第 34 批的 `--source` 指向完整的第 33 批输出目录，`--out` 指定新目录。独立解码入口支持 zlib v1 与 Huffman v2。 [第 34 批命令与输入要求](<../docs/记录 Records/运行记录 Run Record/2026-11-13 第34批 固定切词编码对照.md>)
 
-第 35 批按固定种子生成配对格子。用 `--out` 指定新目录，运行回执含两档等规则预算、零规则基线和逐对差值。 [第 35 批命令与设置](<../docs/运行记录 Run Record/2026-11-13 第35批 紧凑块与长条对照.md>)
+第 35 批按固定种子生成配对格子。用 `--out` 指定新目录，运行回执含两档等规则预算、零规则基线和逐对差值。 [第 35 批命令与设置](<../docs/记录 Records/运行记录 Run Record/2026-11-13 第35批 紧凑块与长条对照.md>)
 
-第 36 批的 `--source` 指向第 35 批完整输出，`--out` 指定新目录。测试前的扫描选择和横竖子组独立文件与全组结果一并保存。 [第 36 批运行记录](<../docs/运行记录 Run Record/2026-11-13 第36批 等预算扫描顺序对照.md>)
+第 36 批的 `--source` 指向第 35 批完整输出，`--out` 指定新目录。测试前的扫描选择和横竖子组独立文件与全组结果一并保存。 [第 36 批运行记录](<../docs/记录 Records/运行记录 Run Record/2026-11-13 第36批 等预算扫描顺序对照.md>)
 
-第 37 批的 `--source35`、`--source36` 指向两批完整输出，`--out` 指定新目录。`batch37_shared_budget.py` 用 `--primary` 读取主对照，另测总规则数相同的文件。独立解码入口为 `adaptive_bpe_file.py <archive.mbpa> <raw_out>`，输出按行排列的 uint8 格子。 [第 37 批运行记录](<../docs/运行记录 Run Record/2026-11-13 第37批 自动选向完整文件对照.md>)
+第 37 批的 `--source35`、`--source36` 指向两批完整输出，`--out` 指定新目录。`batch37_shared_budget.py` 用 `--primary` 读取主对照，另测总规则数相同的文件。独立解码入口为 `adaptive_bpe_file.py <archive.mbpa> <raw_out>`，输出按行排列的 uint8 格子。 [第 37 批运行记录](<../docs/记录 Records/运行记录 Run Record/2026-11-13 第37批 自动选向完整文件对照.md>)
 
-第 38 至 40 批使用 `MBPG` 研究格式。运行命令及备份输入见各批记录。独立解码入口为 `grid_bpe_file.py <archive.mbpg> <out>`，每行输出一个格子的形状、有效域和按坐标排序的整数值。 [第 38 批](<../docs/运行记录 Run Record/2026-11-13 第38批 原始像素完整文件对照.md>) · [第 39 批](<../docs/运行记录 Run Record/2026-11-14 第39批 固定切词与统一位宽.md>) · [第 40 批](<../docs/运行记录 Run Record/2026-11-14 第40批 任意形状文件与线性对照.md>)
+第 38 至 40 批使用 `MBPG` 研究格式。运行命令及备份输入见各批记录。独立解码入口为 `grid_bpe_file.py <archive.mbpg> <out>`，每行输出一个格子的形状、有效域和按坐标排序的整数值。 [第 38 批](<../docs/记录 Records/运行记录 Run Record/2026-11-13 第38批 原始像素完整文件对照.md>) · [第 39 批](<../docs/记录 Records/运行记录 Run Record/2026-11-14 第39批 固定切词与统一位宽.md>) · [第 40 批](<../docs/记录 Records/运行记录 Run Record/2026-11-14 第40批 任意形状文件与线性对照.md>)
 
 ## 颜色与层次候选
 
-`color_template_codec.py` 维护可逆颜色和多尺度模板合同；`hierarchy_color_study.py` 负责冻结、候选学习、封存、独立恢复与控制。固定词表最短解析保持 token 编号不变，属于研究推断对照。最新[研究结论](<../docs/研究记录 Research Record/2026-11-15 颜色坐标与多尺度词表的输入收益.md>)及[执行证据](<../docs/运行记录 Run Record/2026-11-15 颜色与层次候选CPU对照.md>)区分 H1、验证控制与 H2。
+`color_template_codec.py` 维护可逆颜色和多尺度模板合同；`hierarchy_color_study.py` 负责冻结、候选学习、封存、独立恢复与控制。固定词表最短解析保持 token 编号不变，属于研究推断对照。最新[研究结论](<../docs/记录 Records/研究记录 Research Record/2026-11-15 颜色坐标与多尺度词表的输入收益.md>)及[执行证据](<../docs/记录 Records/运行记录 Run Record/2026-11-15 颜色与层次候选CPU对照.md>)区分 H1、验证控制与 H2。
 
 `studies/color_vocab_extension.py`（研究目录内直接为 `color_vocab_extension.py`）承接 15 万/20 万规则前缀、原通道/颜色、原合并/最短解析的冻结预算对照，独立解码只需 IDs 和共享固定尺寸，不改核心接口。
 
 `color_vocab_extension.py --raw-only` 显式跳过颜色、差分与最短解析，仅保留原值普通 BPE；prepare_image/restore_image 分派由定向回归检查，候选不改变核心接口。
 
-`raw_rgb_coverage_study.py` 比较相同原值词表的普通与最短切分，以及嵌套学习量和规则预算。匹配对照复用冻结输入比较颜色差分、扫描与独立无损恢复。[执行入口与资源回执](<../docs/运行记录 Run Record/2026-11-17 RGB学习覆盖与词表规模CPU对照.md>)
+`raw_rgb_coverage_study.py` 比较相同原值词表的普通与最短切分，以及嵌套学习量和规则预算。匹配对照复用冻结输入比较颜色差分、扫描与独立无损恢复。[执行入口与资源回执](<../docs/记录 Records/运行记录 Run Record/2026-11-17 RGB学习覆盖与词表规模CPU对照.md>)
 
-`wikitext_delta_bpe.py` 在相同行边界下学习原字节和一阶差分 BPE，并在同一测试文本上核对最短切分与原装千问三。[执行记录](<../docs/运行记录 Run Record/2026-11-17 WikiText字节差分CPU对照.md>)
+`wikitext_delta_bpe.py` 在相同行边界下学习原字节和一阶差分 BPE，并在同一测试文本上核对最短切分与原装千问三。[执行记录](<../docs/记录 Records/运行记录 Run Record/2026-11-17 WikiText字节差分CPU对照.md>)
 
-固定 6000 图的差分实验使用 `--only-6000`、`--spatial-order` 与 `--spatial-direction`。`--transform` 另支持通道链一阶和二阶。阶段参数和实际命令见对应回执。[空间与颜色差分执行记录](<../docs/运行记录 Run Record/2026-11-17 空间与颜色差分CPU对照.md>)
+固定 6000 图的差分实验使用 `--only-6000`、`--spatial-order` 与 `--spatial-direction`。`--transform` 另支持通道链一阶和二阶。阶段参数和实际命令见对应回执。[空间与颜色差分执行记录](<../docs/记录 Records/运行记录 Run Record/2026-11-17 空间与颜色差分CPU对照.md>)
 
 ## 词表合并目标
 
-`cifar10_ar_gru_pilot.py` 运行 CIFAR-10 冻结 256 规则的 CPU 开发先导。共同因果 GRU 拟合 250 步，比较同预算新增词向量对下一原始字节 NLL 和补齐位置的影响。[运行命令与原件](<../docs/运行记录 Run Record/2026-11-29 CIFAR-10因果GRU开发先导运行.md>)
+`cifar10_ar_gru_pilot.py` 运行 CIFAR-10 冻结 256 规则的 CPU 开发先导。共同因果 GRU 拟合 250 步，比较同预算新增词向量对下一原始字节 NLL 和补齐位置的影响。[运行命令与原件](<../docs/记录 Records/运行记录 Run Record/2026-11-29 CIFAR-10因果GRU开发先导运行.md>)
 
-`cifar10_ar_gru_curve.py` 续跑冻结的频次主臂，比较四个检查点相对均匀、拟合字节边际和同类异图前缀的预测结果。[续跑命令与独立复核](<../docs/运行记录 Run Record/2026-11-29 CIFAR-10频次主臂学习曲线运行.md>)
+`cifar10_ar_gru_curve.py` 续跑冻结的频次主臂，比较四个检查点相对均匀、拟合字节边际和同类异图前缀的预测结果。[续跑命令与独立复核](<../docs/记录 Records/运行记录 Run Record/2026-11-29 CIFAR-10频次主臂学习曲线运行.md>)
 
-`cifar10_ar_gru_coverage.py` 冻结同图多切点与原重复调度，在相同模型起点和更新预算下比较真实下一字节 NLL。冻结调度需 SciPy，训练与诊断复用本机 PyTorch CPU 环境。[运行入口与证据](<../docs/运行记录 Run Record/2026-11-29 CIFAR-10拟合切点覆盖CPU运行.md>)
+`cifar10_ar_gru_coverage.py` 冻结同图多切点与原重复调度，在相同模型起点和更新预算下比较真实下一字节 NLL。冻结调度需 SciPy，训练与诊断复用本机 PyTorch CPU 环境。[运行入口与证据](<../docs/记录 Records/运行记录 Run Record/2026-11-29 CIFAR-10拟合切点覆盖CPU运行.md>)
 
-`cifar10_ar_gru_paper_three.py` 用同一冷启动和冻结目标调度，比较原始字节、可逆变换字节和同变换频次 BPE 的 NLL 与位置，保存逐批训练和逐目标分数。`supplemental` 复用最终权重计分额外开发面板。[运行记录与回执](<../docs/运行记录 Run Record/2026-11-29 CIFAR-10论文三臂等更新CPU运行.md>)
+`cifar10_ar_gru_paper_three.py` 用同一冷启动和冻结目标调度，比较原始字节、可逆变换字节和同变换频次 BPE 的 NLL 与位置，保存逐批训练和逐目标分数。`supplemental` 复用最终权重计分额外开发面板。[运行记录与回执](<../docs/记录 Records/运行记录 Run Record/2026-11-29 CIFAR-10论文三臂等更新CPU运行.md>)
 
-`cifar10_vit_vq_bpe.py` 复用冻结 CIFAR-10 分割，以本地预训练 DeiT-Tiny 编码。两支共用量化码字，比较直接使用和频次 BPE 后的位置。保存冻结码本、码字、词表与逐图往返回执。[运行命令](<../docs/运行记录 Run Record/2026-11-29 CIFAR-10视觉码字BPE运行.md>)
+`cifar10_vit_vq_bpe.py` 复用冻结 CIFAR-10 分割，以本地预训练 DeiT-Tiny 编码。两支共用量化码字，比较直接使用和频次 BPE 后的位置。保存冻结码本、码字、词表与逐图往返回执。[运行命令](<../docs/记录 Records/运行记录 Run Record/2026-11-29 CIFAR-10视觉码字BPE运行.md>)
 
-`cifar10_vq_ar_bpe.py` 在同一冻结视觉码字流上运行有无 BPE 的下一原码字预测。`freeze` 生成共同目标、实际前缀张量和冷启动权重，`fit` 和 `supplemental` 写入真实预测，`report` 按原图配对 NLL。[运行记录](<../docs/运行记录 Run Record/2026-11-29 CIFAR-10视觉码字AR等更新运行.md>)
+`cifar10_vq_ar_bpe.py` 在同一冻结视觉码字流上运行有无 BPE 的下一原码字预测。`freeze` 生成共同目标、实际前缀张量和冷启动权重，`fit` 和 `supplemental` 写入真实预测，`report` 按原图配对 NLL。[运行记录](<../docs/记录 Records/运行记录 Run Record/2026-11-29 CIFAR-10视觉码字AR等更新运行.md>)
 
-`cifar10_lossless_vq_bpe.py` 在同原字节的因果块前缀上比较直接 BPE 和固定 VQ 加精确残差。`cifar10_lossless_vq_ar.py` 使用通过位置准入的无损候选和原字节 BPE 比较下一原始字节 NLL。[运行记录](<../docs/运行记录 Run Record/2026-11-29 CIFAR-10无损局部VQ原字节运行.md>)
+`cifar10_lossless_vq_bpe.py` 在同原字节的因果块前缀上比较直接 BPE 和固定 VQ 加精确残差。`cifar10_lossless_vq_ar.py` 使用通过位置准入的无损候选和原字节 BPE 比较下一原始字节 NLL。[运行记录](<../docs/记录 Records/运行记录 Run Record/2026-11-29 CIFAR-10无损局部VQ原字节运行.md>)
 
-`cifar10_vq_tail_ar.py` 在既有 VQ＋精确残差序列中固定保留最近完整块的原字节。`prepare` 冻结三组原始开发目标及训练张量，`replay` 生成旧权重和新权重的配对分数，`fit` 对通过位置门的尾块臂执行同预算训练。[运行记录](<../docs/运行记录 Run Record/2026-11-29 CIFAR-10无损VQ固定尾块运行.md>)
+`cifar10_vq_tail_ar.py` 在既有 VQ＋精确残差序列中固定保留最近完整块的原字节。`prepare` 冻结三组原始开发目标及训练张量，`replay` 生成旧权重和新权重的配对分数，`fit` 对通过位置门的尾块臂执行同预算训练。[运行记录](<../docs/记录 Records/运行记录 Run Record/2026-11-29 CIFAR-10无损VQ固定尾块运行.md>)
 
-`cifar10_vq_tail_replication.py` 复用预先登记的第二份共同初始权重训练直接 RGB BPE 和固定原始尾块两组。`score` 评分冻结切点，`near` 复核同有效长度的近端显示，`report` 保存原字节损失及实际补齐位置。[复现命令](<../docs/运行记录 Run Record/2026-11-30 CIFAR-10固定尾块第二初始化运行.md>)
+`cifar10_vq_tail_replication.py` 复用预先登记的第二份共同初始权重训练直接 RGB BPE 和固定原始尾块两组。`score` 评分冻结切点，`near` 复核同有效长度的近端显示，`report` 保存原字节损失及实际补齐位置。[复现命令](<../docs/记录 Records/运行记录 Run Record/2026-11-30 CIFAR-10固定尾块第二初始化运行.md>)
 
-`cifar10_vq_tail_attribution.py` 训练较早前缀连续 RGB BPE、最新尾部直接原字节的匹配对照，复用已有的直接 BPE 和 VQ 尾块臂。`report` 输出同目标配对差，`cross` 用相同词表检查输入显示和训练的影响。[运行记录](<../docs/运行记录 Run Record/2026-11-30 CIFAR-10固定原始尾块归因运行.md>)
+`cifar10_vq_tail_attribution.py` 训练较早前缀连续 RGB BPE、最新尾部直接原字节的匹配对照，复用已有的直接 BPE 和 VQ 尾块臂。`report` 输出同目标配对差，`cross` 用相同词表检查输入显示和训练的影响。[运行记录](<../docs/记录 Records/运行记录 Run Record/2026-11-30 CIFAR-10固定原始尾块归因运行.md>)
 
-`cifar10_vq_tail_predictor.py` 比较共同原始尾块下的连续颜色差分 BPE、相同变换的块内 BPE 和局部 VQ。由 `prepare` 固定位置事实并决定拟合预算，`fit`、`score`、`report` 使用相同的原字节目标。[运行记录](<../docs/运行记录 Run Record/2026-11-30 CIFAR-10固定尾块一维预测运行.md>)
+`cifar10_vq_tail_predictor.py` 比较共同原始尾块下的连续颜色差分 BPE、相同变换的块内 BPE 和局部 VQ。由 `prepare` 固定位置事实并决定拟合预算，`fit`、`score`、`report` 使用相同的原字节目标。[运行记录](<../docs/记录 Records/运行记录 Run Record/2026-11-30 CIFAR-10固定尾块一维预测运行.md>)
 
-`cifar10_vq_tail_long_history.py` 用相同尾部、相反标签的成对合成模板评估远端地址读出。原始字节阳性门约束压缩比较，同时保留纯尾、关键交换、双遮蔽与无关干预。[运行记录](<../docs/运行记录 Run Record/2026-11-30 原字节长历史能力对照运行.md>)
+`cifar10_vq_tail_long_history.py` 用相同尾部、相反标签的成对合成模板评估远端地址读出。原始字节阳性门约束压缩比较，同时保留纯尾、关键交换、双遮蔽与无关干预。[运行记录](<../docs/记录 Records/运行记录 Run Record/2026-11-30 原字节长历史能力对照运行.md>)
 
-`cifar10_real_byte_history.py` 固定分离的真实拟合和开发图，以同一模型比较原字节完整前缀及窗口、遮蔽、替换条件。`cifar10_real_byte_history_context.py` 在对应权重上复核空间邻点和全图原始字节 NLL。[数据、训练与原件](<../docs/运行记录 Run Record/2026-11-30 CIFAR-10真实原字节历史运行.md>)
+`cifar10_real_byte_history.py` 固定分离的真实拟合和开发图，以同一模型比较原字节完整前缀及窗口、遮蔽、替换条件。`cifar10_real_byte_history_context.py` 在对应权重上复核空间邻点和全图原始字节 NLL。[数据、训练与原件](<../docs/记录 Records/运行记录 Run Record/2026-11-30 CIFAR-10真实原字节历史运行.md>)
 
-`cifar10_window_codec_study.py` 比较同一 192 原字节观察区的原值、差分 BPE 和 VQ 精确残差。冻结词表的编码、选择性坐标读出和匹配模型各有入口。`cifar10_window_codec_dense.py` 复核稀疏选点之外的真实逐字节质量。[匹配运行](<../docs/运行记录 Run Record/2026-11-30 CIFAR-10固定192窗口可逆编码运行.md>)
+`cifar10_window_codec_study.py` 比较同一 192 原字节观察区的原值、差分 BPE 和 VQ 精确残差。冻结词表的编码、选择性坐标读出和匹配模型各有入口。`cifar10_window_codec_dense.py` 复核稀疏选点之外的真实逐字节质量。[匹配运行](<../docs/记录 Records/运行记录 Run Record/2026-11-30 CIFAR-10固定192窗口可逆编码运行.md>)
 
-`cifar10_window_loss_rules.py`、`cifar10_window_loss_study.py` 在共有差分词表之后匹配增加一条频次或真实 NLL 选出的规则。`cifar10_window_loss_dense.py` 在锁定开发图上对齐原目标、实际位置和相同的适配迭代。[单规则运行](<../docs/运行记录 Run Record/2026-11-30 CIFAR-10固定窗口单规则选词运行.md>)
+`cifar10_window_loss_rules.py`、`cifar10_window_loss_study.py` 在共有差分词表之后匹配增加一条频次或真实 NLL 选出的规则。`cifar10_window_loss_dense.py` 在锁定开发图上对齐原目标、实际位置和相同的适配迭代。[单规则运行](<../docs/记录 Records/运行记录 Run Record/2026-11-30 CIFAR-10固定窗口单规则选词运行.md>)
 
-`cifar10_ar_nll_eval.py` 对冻结的同图下一原始字节计分，从最后有效位置取 256 类输出，记录逐图配对 NLL、有效和补齐位置。当前命令行入口用已曝光张量和合成输出核验，真实终评调用另需匹配封存摘要的历史覆盖凭据。[执行命令与证据](<../docs/运行记录 Run Record/2026-11-29 CIFAR-10终评身份与NLL验收运行.md>)
+`cifar10_ar_nll_eval.py` 对冻结的同图下一原始字节计分，从最后有效位置取 256 类输出，记录逐图配对 NLL、有效和补齐位置。当前命令行入口用已曝光张量和合成输出核验，真实终评调用另需匹配封存摘要的历史覆盖凭据。[执行命令与证据](<../docs/记录 Records/运行记录 Run Record/2026-11-29 CIFAR-10终评身份与NLL验收运行.md>)
 
-`cifar10_ar_prefix_inputs.py` 打包 CIFAR-10 下一原始字节的三轨 CPU 张量。`PrefixPacker.pack_paired` 保持图像和标签配对，`select_next_logits` 读取最后一个有效位置。`run` 验证对齐，`replay` 独立进程回读保存的样例。[运行入口及证据](<../docs/运行记录 Run Record/2026-11-29 CIFAR-10下一字节CPU张量运行.md>)
+`cifar10_ar_prefix_inputs.py` 打包 CIFAR-10 下一原始字节的三轨 CPU 张量。`PrefixPacker.pack_paired` 保持图像和标签配对，`select_next_logits` 读取最后一个有效位置。`run` 验证对齐，`replay` 独立进程回读保存的样例。[运行入口及证据](<../docs/记录 Records/运行记录 Run Record/2026-11-29 CIFAR-10下一字节CPU张量运行.md>)
 
-`cifar10_bpe_usage_study.py` 复用封存大词表，按校准切分用量和原规则依赖构建等预算子词表，独立核验最短切分和逐图恢复。`self-check` 可离线校验依赖及动态规划路径。[执行入口与回执](<../docs/运行记录 Run Record/2026-11-29 CIFAR-10选词与因果前缀运行.md>)
+`cifar10_bpe_usage_study.py` 复用封存大词表，按校准切分用量和原规则依赖构建等预算子词表，独立核验最短切分和逐图恢复。`self-check` 可离线校验依赖及动态规划路径。[执行入口与回执](<../docs/记录 Records/运行记录 Run Record/2026-11-29 CIFAR-10选词与因果前缀运行.md>)
 
-`mnist_ar_bpe_study.py` 从原始 MNIST 图像 IDX 训练小型因果 Transformer，比较零合并、32 条和 128 条频次规则。在固定 batch size 和更新次数下记录下一原始字节 NLL、有效输入位置及补齐后的张量位置。`--self-check` 可离线核对目标隔离、补齐和解码。[复跑命令与回执](<../docs/运行记录 Run Record/2026-11-29 MNIST自回归等更新量先导.md>)
+`mnist_ar_bpe_study.py` 从原始 MNIST 图像 IDX 训练小型因果 Transformer，比较零合并、32 条和 128 条频次规则。在固定 batch size 和更新次数下记录下一原始字节 NLL、有效输入位置及补齐后的张量位置。`--self-check` 可离线核对目标隔离、补齐和解码。[复跑命令与回执](<../docs/记录 Records/运行记录 Run Record/2026-11-29 MNIST自回归等更新量先导.md>)
 
-`loss_guided_pair_study.py` 逐条重切共享候选。`loss_guided_bpe_study.py` 比较常规频次选词与按真实重切 loss 选词的等规则预算结果。`loss_guided_tokenizers_check.py` 可运行库版频次基线或独立重放封存的规则。三个入口复用可逆 RGB 颜色差分、逐图解码和 CPU 字节计数预测。[命令、数据和回执](<../docs/运行记录 Run Record/2026-11-17 损失引导BPE词表CPU先导.md>)
+`loss_guided_pair_study.py` 逐条重切共享候选。`loss_guided_bpe_study.py` 比较常规频次选词与按真实重切 loss 选词的等规则预算结果。`loss_guided_tokenizers_check.py` 可运行库版频次基线或独立重放封存的规则。三个入口复用可逆 RGB 颜色差分、逐图解码和 CPU 字节计数预测。[命令、数据和回执](<../docs/记录 Records/运行记录 Run Record/2026-11-17 损失引导BPE词表CPU先导.md>)
 
-`loss_guided_candidate_support.py` 先筛新开发图中的候选支持与位置预算，再分阶段执行 `--stage develop` 和 `--stage test`。测试核对选词封存后读取原图。[数据和复跑命令](<../docs/运行记录 Run Record/2026-11-19 候选支持度与独立确认GPU对照.md>)
+`loss_guided_candidate_support.py` 先筛新开发图中的候选支持与位置预算，再分阶段执行 `--stage develop` 和 `--stage test`。测试核对选词封存后读取原图。[数据和复跑命令](<../docs/记录 Records/运行记录 Run Record/2026-11-19 候选支持度与独立确认GPU对照.md>)
 
-`loss_guided_pretrained_study.py` 以 OpenAI 公开的 `c10-15m-baseline.npz` 比较同预算原值 RGB 单规则。每份输入是含 `images` 的 uint8 NCHW NPZ，每张固定为 3×32×32。指定 `--checkpoint` 时执行原生前向与逐目标评分，省略它时只准备候选并验解码。`--self-check` 可离线检查前缀边界。 [复跑命令与数据身份](<../docs/运行记录 Run Record/2026-11-19 预训练图像模型单规则GPU先导.md>)
+`loss_guided_pretrained_study.py` 以 OpenAI 公开的 `c10-15m-baseline.npz` 比较同预算原值 RGB 单规则。每份输入是含 `images` 的 uint8 NCHW NPZ，每张固定为 3×32×32。指定 `--checkpoint` 时执行原生前向与逐目标评分，省略它时只准备候选并验解码。`--self-check` 可离线检查前缀边界。 [复跑命令与数据身份](<../docs/记录 Records/运行记录 Run Record/2026-11-19 预训练图像模型单规则GPU先导.md>)
 
-用 `--topology original` 比较以原字节坐标映射 KV 的掩码，默认 `compressed` 按压缩 token 序号。消融项有 `original-local`、`original-strided`、`original-endpoint`、`original-key-count`。`--targets 3072` 对完整图像评分，复用因果对齐的词条边界输出，合并内部逐前缀重算。`--calibration` 可提供互斥校准 NPZ，`targets` 为每图两个递增原字节目标，取值 1–1536。仅新增词条向量执行两步更新。`loss_guided_topology_compare.py` 读取两份同分割的评分回执，独立重放图像并按图计算配对差。[邻接实验命令与输入](<../docs/运行记录 Run Record/2026-11-19 合并后稀疏注意力邻接GPU对照.md>)
+用 `--topology original` 比较以原字节坐标映射 KV 的掩码，默认 `compressed` 按压缩 token 序号。消融项有 `original-local`、`original-strided`、`original-endpoint`、`original-key-count`。`--targets 3072` 对完整图像评分，复用因果对齐的词条边界输出，合并内部逐前缀重算。`--calibration` 可提供互斥校准 NPZ，`targets` 为每图两个递增原字节目标，取值 1–1536。仅新增词条向量执行两步更新。`loss_guided_topology_compare.py` 读取两份同分割的评分回执，独立重放图像并按图计算配对差。[邻接实验命令与输入](<../docs/记录 Records/运行记录 Run Record/2026-11-19 合并后稀疏注意力邻接GPU对照.md>)

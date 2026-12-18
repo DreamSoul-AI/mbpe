@@ -56,7 +56,7 @@ GitHub Actions 的 `CPU checks` 在目标为这两条长期分支的 PR 及两�
 
 从[文档导航](docs/README.md)定位项目资料。通用调研与文献调研分别放在 `docs/通用调研 General Search/`、`docs/文献调研 Literature Search/`，正文、大纲和来源索引就近维护。代码架构设计、代码结构设计、开发计划、研究计划和缺陷记录各有独立职责目录，由文档导航直达；当前研究问题、假设和实验方案归研究计划。
 
-研究计划以 [当前总览](<docs/研究计划 Research Plan/研究计划 Research Plan MBPE.md>)为唯一入口，词表学习、差分专题分别保存适用条件，旧批次协议与 dev 阶段原计划归 `docs/研究计划 Research Plan/计划存档 Plan Archive/`；当前正文只保留一份。研究分支的后续 GPU 协议只作固定来源参考，不改变本仓当前 CPU 执行范围。
+研究计划以 [当前总览](<docs/研究计划 Research Plan MBPE.md>)为唯一入口，词表学习、差分专题分别保存适用条件，旧批次协议与 dev 阶段原计划归 `docs/研究计划 Research Plan/计划存档 Plan Archive/`；当前正文只保留一份。研究分支的后续 GPU 协议只作固定来源参考，不改变本仓当前 CPU 执行范围。
 
 
 
@@ -66,7 +66,7 @@ docs 采用 workspace 研发模板的文档角色与命名。工程设计、活�
 
 - `docs/研究报告 Research Report/` 按日期汇总跨批次的研究收获、证据边界和论文方向，引用具体研究记录及运行证据。
 
-- `docs/研究记录 Research Record/` 按日期记录证据支持的研究结论、适用条件和未决问题。按主题从[研究记录索引](<docs/研究记录 Research Record/README.md>)查找。旧版研究计划存入 `docs/研究计划 Research Plan/计划存档 Plan Archive/`，开发计划历史归 `docs/开发计划 Development Plan/计划存档 Plan Archive/`。
+- `docs/研究记录 Research Record/` 按日期记录证据支持的研究结论、适用条件和未决问题。按主题从[研究记录索引](<docs/记录 Records/研究记录 Research Record/README.md>)查找。旧版研究计划存入 `docs/研究计划 Research Plan/计划存档 Plan Archive/`，开发计划历史归 `docs/开发计划 Development Plan/计划存档 Plan Archive/`。
 
 - `docs/运行记录 Run Record/` 保存实验的实际输入、配置、命令、执行经过、失败和原始输出。
 
@@ -97,3 +97,8 @@ docs 采用 workspace 研发模板的文档角色与命名。工程设计、活�
 `docs/计划 Plan/研究专题 Research Topics/` 保留研究专题的完整协议、任务验收、负例和历史条件；`cifar10_fm_length_template.py`、`cifar10_fm_noise_length.py`、`cifar10_fm_spatial_sample.py`、`cifar10_spatial_bpe_cost.py` 与 `cifar10_window_dense_support.py` 在 `studies/` 中实际读取这里的协议，本次不改源码或运行接口。当前两类计划、两份设计与两类调研均已独立归位，不能再按该例外新建混合计划或调研包装。历史执行事实中的旧路径和固定来源保留原义。
 
 - 2026年12月17日目录职责局部采用：[Workspace 0f8d1f9](https://github.com/DreamSoul-AI/workspace/tree/0f8d1f9f5664ea817099ba5e52cd1e671f61475d)。通用调研、文献调研、设计、两类计划与记录按各自职责维护，不再默认新增 `docs/调研 Search/` 包装。现行布局及真实消费者例外按本仓说明，保留原整版基线及项目约定；不表示已同步其他模板变化。
+
+
+## 当前 docs 文档布局
+
+当前生效的设计、计划、使用指南及各课题调研平铺在 `docs/` 根目录，由 [文档导航](docs/README.md) 提供入口。按日流水归入 `docs/记录 Records/` 下的开发、运行和研究记录目录。新增正文按主题分篇，不再建立计划、设计、开发或调研分类壳子。此约定承接 [Workspace 方案 A](https://github.com/DreamSoul-AI/workspace/blob/3031d8b68fbd3e173282ecd8120d8f0be782a486/templates/software-engineering/AGENTS.template.md)，文档角色和既有历史事实按原文保留。
