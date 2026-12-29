@@ -106,3 +106,5 @@ docs 采用 workspace 研发模板的文档角色与命名。工程设计、活�
 - 2026年12月27日文档规则适用增量：[Workspace 2eab7d4](https://github.com/DreamSoul-AI/workspace/tree/2eab7d465178b34988bbe8430716d1199bc13272)（[正式 PR #176](https://github.com/DreamSoul-AI/workspace/pull/176)）。采用起稿平台选择顺序、系列类型与课题及完整大纲命名、中文章节层级与文档规范新名称入口；现有空白个人模板仅适配相关字段。保留原整版基线、项目专有约定、既有命名例外、固定入口和研究现稿，不据此批量改名或改变业务执行范围。
 
 - 2026年12月28日适用增量：[Workspace 8439592](https://github.com/DreamSoul-AI/workspace/tree/8439592991174e0c1bab411b7c83f81474b86506)。采用可见个人配置入口与相对链接、私有同步范围保留、本地及远端算力使用边界；仅补已有空白个人模板的可选字段，保留项目专有约定、真实个人配置、原整版基线和其他在途改动。
+
+- 2026年12月30日适用增量：[Workspace 72a4b94](https://github.com/DreamSoul-AI/workspace/tree/72a4b9404524e91be031d806a15e3dc0b701ef40)（[正式 PR #183](https://github.com/DreamSoul-AI/workspace/pull/183)）。资料工作区入口改读 `docs/资料入口.md`；运行状态按工具原生目录或显式配置接口接续，核旧基线、成功游标、scope身份及恢复依据，不再写项目 `.workspace` 或以空状态重采。本轮只采用规则，不自动迁移资料、运行态或定时；保留项目专有内容、既有源码及 docs 布局、个人配置和原整版采用基线。
